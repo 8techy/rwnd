@@ -1,0 +1,27 @@
+# Static analysis for rwnd's C and C++. Run with: clang-tidy -p build/debug-asan <files>
+# Not part of the build or CI yet; warnings are advice, not errors.
+# C++ files need clang-tidy 19+: version 18 can't see libstdc++ 13's
+# std::expected (same __cpp_concepts gap as Clang 18). C files work with 18.
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  concurrency-*,
+  cppcoreguidelines-*,
+  misc-*,
+  modernize-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -modernize-use-trailing-return-type,
+  -misc-include-cleaner,
+  -cert-err58-cpp,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
+# ^ suggests C11 Annex K (fprintf_s etc.), which glibc doesn't implement.
+# Report problems in our own headers, not in third-party or generated ones.
+HeaderFilterRegex: '/rwnd/(wal|core|server|cli|raft|sim)/'
