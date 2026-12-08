@@ -23,10 +23,10 @@
     {
       "name": "debug-tsan",
       "inherits": "base",
-      "displayName": "Debug, ThreadSanitizer (Clang: GCC 13's TSan runtime crashes on high-entropy ASLR kernels)",
+      "displayName": "Debug, ThreadSanitizer (Clang 19: GCC 13's TSan crashes on high-entropy ASLR; Clang 18 can't use libstdc++'s std::expected)",
       "cacheVariables": {
-        "CMAKE_C_COMPILER": "clang",
-        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_COMPILER": "clang-19",
+        "CMAKE_CXX_COMPILER": "clang++-19",
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_C_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer",
         "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer",
