@@ -21,4 +21,5 @@ include(cmake/Warnings.cmake)
 include(cmake/Dependencies.cmake)
 
 add_subdirectory(wal)
+add_subdirectory(proto)
 add_subdirectory(core)
