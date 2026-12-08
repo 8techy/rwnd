@@ -1,5 +1,6 @@
-// M0 smoke test: C++23, the C library, and every third-party header we depend
-// on all compile together under our warning flags and sanitizers.
+// M0 smoke test: C++23, the C library, the generated gRPC code and every
+// third-party header we depend on all compile together under our warning flags
+// and sanitizers.
 #include <cstdint>
 #include <expected>
 #include <string_view>
@@ -9,6 +10,7 @@
 #include <spdlog/spdlog.h>
 #include <toml++/toml.hpp>
 
+#include <rwnd.grpc.pb.h>  // generated from proto/rwnd.proto at build time
 #include <wal.h>
 
 namespace {  // anonymous namespace: these names are private to this file
@@ -42,4 +44,10 @@ TEST(Smoke, ThirdPartyLibrariesWork) {
     EXPECT_EQ(nlohmann::json::parse(R"({"steps": 3})")["steps"].get<int>(), 3);
     EXPECT_EQ(toml::parse("port = 7398")["port"].value<std::int64_t>(), 7398);
     EXPECT_EQ(spdlog::fmt_lib::format("{}-{}", "rwnd", 1), "rwnd-1");
+}
+
+// Proves protoc + the gRPC plugin ran and the generated code links against
+// apt's gRPC. The proto package rwnd.v1 becomes the C++ namespace rwnd::v1.
+TEST(Smoke, GeneratedGrpcServiceLinks) {
+    EXPECT_STREQ(rwnd::v1::Rwnd::service_full_name(), "rwnd.v1.Rwnd");
 }
