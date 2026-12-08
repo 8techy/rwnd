@@ -1,0 +1,7 @@
+# Code style for rwnd's C and C++. Checked by the format-check target with
+# clang-format 18; other major versions can format slightly differently.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+# Two spaces before a trailing // comment, so it stands apart from the code.
+SpacesBeforeTrailingComments: 2
