@@ -1,0 +1,8 @@
+// The rwndd gRPC API. This is the wire format: field numbers, once released,
+// never change meaning.
+syntax = "proto3";
+
+package rwnd.v1;
+
+// Empty until M3 adds the workflow and worker RPCs.
+service Rwnd {}
