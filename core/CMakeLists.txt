@@ -4,6 +4,7 @@ include(GoogleTest)  # provides gtest_discover_tests
 add_executable(core_smoke_test tests/smoke_test.cpp)
 target_link_libraries(core_smoke_test PRIVATE
     wal
+    rwnd_proto
     GTest::gtest_main  # gtest plus a main() that runs every TEST
     nlohmann_json::nlohmann_json
     spdlog::spdlog
