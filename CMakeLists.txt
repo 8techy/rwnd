@@ -15,5 +15,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 enable_testing()
 include(cmake/Warnings.cmake)
+include(cmake/Dependencies.cmake)
 
 add_subdirectory(wal)
+add_subdirectory(core)
