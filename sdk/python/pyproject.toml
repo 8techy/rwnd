@@ -1,0 +1,21 @@
+[build-system]
+# 77+ understands the SPDX `license = "Apache-2.0"` string below (PEP 639).
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rwnd-sdk"  # the name on PyPI: pip install rwnd-sdk
+version = "0.0.1"
+description = "Python SDK for rwnd, a self-hostable durable execution runtime for AI agents."
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]  # pip install -e ".[dev]"
+
+# setuptools finds the package under src/ on its own (the "src layout").
+# The import name is `rwnd`, which differs from the distribution name `rwnd-sdk`.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
